@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M_Inuwa_Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ffd700;
+            color: #1e3c72;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .products {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 3rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-image {
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price {
+            color: #2a5298;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .contact {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .contact-info h2 {
+            color: #1e3c72;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-details {
+            margin-top: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .contact-item span {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: #2a5298;
+        }
+        
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">M_Inuwa_Collection</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Gida / Home</a></li>
+                    <li><a href="#products">Samfurori / Products</a></li>
+                    <li><a href="#contact">Tuntuɓarmu / Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Barka da zuwa M_Inuwa_Collection</h1>
+            <p>Welcome to M_Inuwa_Collection</p>
+            <p>Muna samar muku da kayayyaki masu kyau a farashin da kowa ya isa</p>
+            <p>We provide quality products at affordable prices</p>
+            <a href="#products" class="btn">Duba Samfurori / View Products</a>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Samfurorinmu / Our Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">Hoton Samfuri 1<br>Product Image 1</div>
+                    <div class="product-info">
+                        <h3>Samfuri na 1 / Product 1</h3>
+                        <p>Siffar samfurin nan / Product description here</p>
+                        <p class="price">₦10,000</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">Hoton Samfuri 2<br>Product Image 2</div>
+                    <div class="product-info">
+                        <h3>Samfuri na 2 / Product 2</h3>
+                        <p>Siffar samfurin nan / Product description here</p>
+                        <p class="price">₦15,000</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">Hoton Samfuri 3<br>Product Image 3</div>
+                    <div class="product-info">
+                        <h3>Samfuri na 3 / Product 3</h3>
+                        <p>Siffar samfurin nan / Product description here</p>
+                        <p class="price">₦20,000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Tuntuɓarmu / Contact Us</h2>
+                    <p>Muna jiran saƙonku! We look forward to hearing from you!</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span>📍</span>
+                            <div>
+                                <strong>Adireshinmu / Address:</strong><br>
+                                Kano, Nigeria
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <div>
+                                <strong>Waya / Phone:</strong><br>
+                                +234 XXX XXX XXXX
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span>✉️</span>
+                            <div>
+                                <strong>Imel / Email:</strong><br>
+                                info@minuwacollection.com
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span>📱</span>
+                            <div>
+                                <strong>WhatsApp:</strong><br>
+                                +234 XXX XXX XXXX
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Sunanka / Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="Rubuta sunanka / Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Imel / Email</label>
+                            <input type="email" id="email" name="email" placeholder="Rubuta imel / Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Waya / Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Rubuta lambar waya / Enter phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Saƙo / Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Rubuta saƙonku / Enter your message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Aika Saƙo / Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 M_Inuwa_Collection. Duk haƙƙin mallaka suna kiyaye / All rights reserved.</p>
+            <p>Godiya da ziyartar shafinmu / Thank you for visiting our website</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Na gode! Saƙonku ya tafi. / Thank you! Your message has been sent.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
